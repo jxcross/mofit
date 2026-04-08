@@ -50,7 +50,9 @@
     {
       "phase": 6,
       "name": "home",
-      "status": "pending"
+      "status": "completed",
+      "started_at": "2026-04-08T17:23:08+0900",
+      "completed_at": "2026-04-08T23:45:00+0900"
     },
     {
       "phase": 7,

@@ -1,0 +1,245 @@
+import SwiftUI
+
+struct ProfileEditView: View {
+    @Bindable var profile: UserProfile
+    @Environment(\.dismiss) private var dismiss
+
+    @State private var heightText: String = ""
+    @State private var weightText: String = ""
+
+    var body: some View {
+        ZStack {
+            AppColors.background.ignoresSafeArea()
+
+            VStack(spacing: 0) {
+                // Header
+                HStack {
+                    Button { dismiss() } label: {
+                        Image(systemName: "xmark")
+                            .font(.title3.weight(.semibold))
+                            .foregroundStyle(AppColors.textSecondary)
+                    }
+                    Spacer()
+                    Text("프로필 수정")
+                        .font(.headline)
+                        .foregroundStyle(AppColors.textPrimary)
+                    Spacer()
+                    // Invisible balance
+                    Image(systemName: "xmark")
+                        .font(.title3.weight(.semibold))
+                        .hidden()
+                }
+                .padding(.horizontal, 20)
+                .padding(.top, 16)
+                .padding(.bottom, 24)
+
+                ScrollView {
+                    VStack(spacing: 24) {
+                        genderSection
+                        bodyInfoSection
+                        bodyTypeSection
+                        goalSection
+
+                        Divider()
+                            .background(AppColors.surfaceLight)
+
+                        workoutSettingsSection
+                    }
+                    .padding(.horizontal, 20)
+                }
+
+                saveButton
+                    .padding(.horizontal, 20)
+                    .padding(.bottom, 32)
+                    .padding(.top, 16)
+            }
+        }
+        .preferredColorScheme(.dark)
+        .onAppear {
+            heightText = profile.heightCm > 0 ? String(format: "%.0f", profile.heightCm) : ""
+            weightText = profile.weightKg > 0 ? String(format: "%.0f", profile.weightKg) : ""
+        }
+    }
+
+    // MARK: - Gender
+
+    private var genderSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("성별")
+                .font(.subheadline)
+                .foregroundStyle(AppColors.textSecondary)
+
+            HStack(spacing: 12) {
+                ForEach(UserProfile.Gender.allCases, id: \.self) { g in
+                    Button {
+                        profile.gender = g.rawValue
+                    } label: {
+                        Text(g.rawValue)
+                            .font(.subheadline.weight(.medium))
+                            .foregroundStyle(profile.gender == g.rawValue ? .black : AppColors.textPrimary)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 14)
+                            .background(
+                                profile.gender == g.rawValue ? AppColors.accent : AppColors.surface,
+                                in: RoundedRectangle(cornerRadius: 10)
+                            )
+                    }
+                }
+            }
+        }
+    }
+
+    // MARK: - Body Info
+
+    private var bodyInfoSection: some View {
+        VStack(spacing: 12) {
+            HStack {
+                Text("키")
+                    .foregroundStyle(AppColors.textSecondary)
+                TextField("cm", text: $heightText)
+                    .keyboardType(.decimalPad)
+                    .multilineTextAlignment(.trailing)
+                    .foregroundStyle(AppColors.textPrimary)
+                    .onChange(of: heightText) { _, newValue in
+                        if let val = Double(newValue) { profile.heightCm = val }
+                    }
+                Text("cm")
+                    .foregroundStyle(AppColors.textSecondary)
+            }
+            .padding()
+            .background(AppColors.surface, in: RoundedRectangle(cornerRadius: 12))
+
+            HStack {
+                Text("몸무게")
+                    .foregroundStyle(AppColors.textSecondary)
+                TextField("kg", text: $weightText)
+                    .keyboardType(.decimalPad)
+                    .multilineTextAlignment(.trailing)
+                    .foregroundStyle(AppColors.textPrimary)
+                    .onChange(of: weightText) { _, newValue in
+                        if let val = Double(newValue) { profile.weightKg = val }
+                    }
+                Text("kg")
+                    .foregroundStyle(AppColors.textSecondary)
+            }
+            .padding()
+            .background(AppColors.surface, in: RoundedRectangle(cornerRadius: 12))
+        }
+    }
+
+    // MARK: - Body Type
+
+    private var bodyTypeSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("체형")
+                .font(.subheadline)
+                .foregroundStyle(AppColors.textSecondary)
+
+            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
+                ForEach(UserProfile.BodyType.allCases, id: \.self) { type in
+                    Button {
+                        profile.bodyType = type.rawValue
+                    } label: {
+                        VStack(spacing: 6) {
+                            Image(systemName: type.icon)
+                                .font(.title3)
+                            Text(type.rawValue)
+                                .font(.caption)
+                        }
+                        .foregroundStyle(profile.bodyType == type.rawValue ? .black : AppColors.textPrimary)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 16)
+                        .background(
+                            profile.bodyType == type.rawValue ? AppColors.accent : AppColors.surface,
+                            in: RoundedRectangle(cornerRadius: 10)
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    // MARK: - Goal
+
+    private var goalSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("목표")
+                .font(.subheadline)
+                .foregroundStyle(AppColors.textSecondary)
+
+            TextField("예: 3개월 안에 5kg 감량", text: $profile.goal)
+                .foregroundStyle(AppColors.textPrimary)
+                .padding()
+                .background(AppColors.surface, in: RoundedRectangle(cornerRadius: 12))
+        }
+    }
+
+    // MARK: - Workout Settings
+
+    private var workoutSettingsSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("운동 설정")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(AppColors.textPrimary)
+
+            HStack {
+                Text("휴식 시간")
+                    .foregroundStyle(AppColors.textSecondary)
+
+                Spacer()
+
+                HStack(spacing: 16) {
+                    Button {
+                        let newValue = profile.restDurationSeconds - AppConstants.restDurationStep
+                        if newValue >= AppConstants.minRestDuration {
+                            profile.restDurationSeconds = newValue
+                        }
+                    } label: {
+                        Image(systemName: "minus")
+                            .font(.body.weight(.semibold))
+                            .foregroundStyle(profile.restDurationSeconds <= AppConstants.minRestDuration ? AppColors.textSecondary : AppColors.textPrimary)
+                            .frame(width: 36, height: 36)
+                            .background(AppColors.surface, in: Circle())
+                    }
+                    .disabled(profile.restDurationSeconds <= AppConstants.minRestDuration)
+
+                    Text("\(profile.restDurationSeconds)초")
+                        .font(.body.weight(.medium))
+                        .foregroundStyle(AppColors.textPrimary)
+                        .frame(width: 50)
+
+                    Button {
+                        let newValue = profile.restDurationSeconds + AppConstants.restDurationStep
+                        if newValue <= AppConstants.maxRestDuration {
+                            profile.restDurationSeconds = newValue
+                        }
+                    } label: {
+                        Image(systemName: "plus")
+                            .font(.body.weight(.semibold))
+                            .foregroundStyle(profile.restDurationSeconds >= AppConstants.maxRestDuration ? AppColors.textSecondary : AppColors.textPrimary)
+                            .frame(width: 36, height: 36)
+                            .background(AppColors.surface, in: Circle())
+                    }
+                    .disabled(profile.restDurationSeconds >= AppConstants.maxRestDuration)
+                }
+            }
+            .padding()
+            .background(AppColors.surface, in: RoundedRectangle(cornerRadius: 12))
+        }
+    }
+
+    // MARK: - Save Button
+
+    private var saveButton: some View {
+        Button {
+            dismiss()
+        } label: {
+            Text("저장")
+                .font(.headline)
+                .foregroundStyle(.black)
+                .frame(maxWidth: .infinity)
+                .frame(height: 52)
+                .background(AppColors.accent, in: RoundedRectangle(cornerRadius: 14))
+        }
+    }
+}

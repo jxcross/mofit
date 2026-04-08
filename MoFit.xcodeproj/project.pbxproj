@@ -7,8 +7,11 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		08F0EE40626E4FDEF8B4A873 /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52DEC1A1B7924B0AE29FE360 /* HomeViewModel.swift */; };
 		0AB3C44EF836C1D3AFA668F2 /* MoFitApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2165C2EF2125F01671A3B672 /* MoFitApp.swift */; };
+		12F171A4CE0E4660B5D82513 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56D67D448B342B513CF3C0E8 /* HomeView.swift */; };
 		271806275D315143AE80DEBF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F80EF26D8F75B7E3A0FA097E /* Assets.xcassets */; };
+		2E7DE08871FABBCD46AF6422 /* ProfileEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E1D87CC231D82BAED8FF174 /* ProfileEditView.swift */; };
 		55748063A80D1D2143EA1CB7 /* UserProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2A5DF8C3EBAC5F8B45245F0 /* UserProfile.swift */; };
 		5EB1C46354AAB4BE4981725D /* CameraService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 837DBA7BDDA077F9853BEEF3 /* CameraService.swift */; };
 		6BAF4874A41AF77C466FD9DA /* PoseDetectionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19851B7D9573FB83A7E29807 /* PoseDetectionService.swift */; };
@@ -30,6 +33,9 @@
 		2165C2EF2125F01671A3B672 /* MoFitApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoFitApp.swift; sourceTree = "<group>"; };
 		2BDB84C9E2C290F58FF5586D /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
 		2D2C552D9DE24481FE19A1A5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		2E1D87CC231D82BAED8FF174 /* ProfileEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileEditView.swift; sourceTree = "<group>"; };
+		52DEC1A1B7924B0AE29FE360 /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
+		56D67D448B342B513CF3C0E8 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		5C3593B6A57826BBE3B01590 /* CameraPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPreview.swift; sourceTree = "<group>"; };
 		6662861C2909AB0275F8B601 /* WorkoutSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutSession.swift; sourceTree = "<group>"; };
 		692ECDD4E7165D82475797D5 /* TrackingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackingViewModel.swift; sourceTree = "<group>"; };
@@ -51,7 +57,9 @@
 			isa = PBXGroup;
 			children = (
 				C13ED508C6C575DE3733D212 /* Components */,
+				9D86A3495EFA77A79CD6D3C9 /* Home */,
 				E1594211AE58FF18BC73263B /* Onboarding */,
+				F008FB52CE0CC2E7D7746B66 /* Profile */,
 				4E2ED6ABF85038EFE70DF687 /* Tracking */,
 			);
 			path = Views;
@@ -118,6 +126,14 @@
 			path = MoFit;
 			sourceTree = "<group>";
 		};
+		9D86A3495EFA77A79CD6D3C9 /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				56D67D448B342B513CF3C0E8 /* HomeView.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
 		B834586E1A4DC8D4344EB84C /* Resources */ = {
 			isa = PBXGroup;
 			children = (
@@ -145,6 +161,7 @@
 		CC22959A7F010EEC3D1B5973 /* ViewModels */ = {
 			isa = PBXGroup;
 			children = (
+				52DEC1A1B7924B0AE29FE360 /* HomeViewModel.swift */,
 				7BAAE9228AF101D2FEB53444 /* OnboardingViewModel.swift */,
 				692ECDD4E7165D82475797D5 /* TrackingViewModel.swift */,
 			);
@@ -157,6 +174,14 @@
 				C8307B24683131AD9EDF7A3B /* OnboardingView.swift */,
 			);
 			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		F008FB52CE0CC2E7D7746B66 /* Profile */ = {
+			isa = PBXGroup;
+			children = (
+				2E1D87CC231D82BAED8FF174 /* ProfileEditView.swift */,
+			);
+			path = Profile;
 			sourceTree = "<group>";
 		};
 		F27B0C91F7BBD5C02AE6DAEC = {
@@ -238,11 +263,14 @@
 				5EB1C46354AAB4BE4981725D /* CameraService.swift in Sources */,
 				C4A1D060C6C37BBC9B3FF096 /* CoachingRecord.swift in Sources */,
 				800ED855F2D1596B4D14FA35 /* Constants.swift in Sources */,
+				12F171A4CE0E4660B5D82513 /* HomeView.swift in Sources */,
+				08F0EE40626E4FDEF8B4A873 /* HomeViewModel.swift in Sources */,
 				0AB3C44EF836C1D3AFA668F2 /* MoFitApp.swift in Sources */,
 				878BC063F43644C9B7A7CB85 /* OnboardingView.swift in Sources */,
 				D167378EF47F9FF40120CC2D /* OnboardingViewModel.swift in Sources */,
 				95C9DA1F43BCB94981006943 /* OpenAIService.swift in Sources */,
 				6BAF4874A41AF77C466FD9DA /* PoseDetectionService.swift in Sources */,
+				2E7DE08871FABBCD46AF6422 /* ProfileEditView.swift in Sources */,
 				A2F93C9BB98DCC47DE71C422 /* ResultSummarySheet.swift in Sources */,
 				8E865551E0EE1EB7E9610A5A /* SquatCounter.swift in Sources */,
 				EE1D80F1DC0E71D469F20002 /* TrackingView.swift in Sources */,
