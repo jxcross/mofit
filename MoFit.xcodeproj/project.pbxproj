@@ -1,0 +1,358 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0AB3C44EF836C1D3AFA668F2 /* MoFitApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2165C2EF2125F01671A3B672 /* MoFitApp.swift */; };
+		271806275D315143AE80DEBF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F80EF26D8F75B7E3A0FA097E /* Assets.xcassets */; };
+		55748063A80D1D2143EA1CB7 /* UserProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2A5DF8C3EBAC5F8B45245F0 /* UserProfile.swift */; };
+		800ED855F2D1596B4D14FA35 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BDB84C9E2C290F58FF5586D /* Constants.swift */; };
+		C4A1D060C6C37BBC9B3FF096 /* CoachingRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBFE52DF6DF58EE706590F40 /* CoachingRecord.swift */; };
+		F4EAD80A4D357C876C01AF69 /* WorkoutSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6662861C2909AB0275F8B601 /* WorkoutSession.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		2165C2EF2125F01671A3B672 /* MoFitApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoFitApp.swift; sourceTree = "<group>"; };
+		2BDB84C9E2C290F58FF5586D /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
+		2D2C552D9DE24481FE19A1A5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		6662861C2909AB0275F8B601 /* WorkoutSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutSession.swift; sourceTree = "<group>"; };
+		987718C2684E8253B354ADE0 /* MoFit.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = MoFit.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D2A5DF8C3EBAC5F8B45245F0 /* UserProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserProfile.swift; sourceTree = "<group>"; };
+		DBFE52DF6DF58EE706590F40 /* CoachingRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachingRecord.swift; sourceTree = "<group>"; };
+		F80EF26D8F75B7E3A0FA097E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		106FBA70021D11B32179ADB3 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				987718C2684E8253B354ADE0 /* MoFit.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		3EC24E8012148598B503E6A2 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				DBFE52DF6DF58EE706590F40 /* CoachingRecord.swift */,
+				D2A5DF8C3EBAC5F8B45245F0 /* UserProfile.swift */,
+				6662861C2909AB0275F8B601 /* WorkoutSession.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		767EFC2F608B6AB61E5CEDE7 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				2BDB84C9E2C290F58FF5586D /* Constants.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		8B774E3F0826D825B0BA0507 /* MoFit */ = {
+			isa = PBXGroup;
+			children = (
+				2D2C552D9DE24481FE19A1A5 /* Info.plist */,
+				C7387E3CD8D8E70CEB2DCCB9 /* App */,
+				3EC24E8012148598B503E6A2 /* Models */,
+				B834586E1A4DC8D4344EB84C /* Resources */,
+				767EFC2F608B6AB61E5CEDE7 /* Utilities */,
+			);
+			path = MoFit;
+			sourceTree = "<group>";
+		};
+		B834586E1A4DC8D4344EB84C /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				F80EF26D8F75B7E3A0FA097E /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		C7387E3CD8D8E70CEB2DCCB9 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				2165C2EF2125F01671A3B672 /* MoFitApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		F27B0C91F7BBD5C02AE6DAEC = {
+			isa = PBXGroup;
+			children = (
+				8B774E3F0826D825B0BA0507 /* MoFit */,
+				106FBA70021D11B32179ADB3 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		"TEMP_D196E460-BFAD-4F10-815C-0307D647994D" /* Views */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		FE95E4938DFEA45026C8E0DF /* MoFit */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 38358F3933F83CBD5EE22FBA /* Build configuration list for PBXNativeTarget "MoFit" */;
+			buildPhases = (
+				19580DF819A93A7F0EABAF87 /* Sources */,
+				5D65EF8BC2CB7A15EB66DD2E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MoFit;
+			packageProductDependencies = (
+			);
+			productName = MoFit;
+			productReference = 987718C2684E8253B354ADE0 /* MoFit.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		98E4E2D92979F830AB0BE325 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 90B5B19FA49306366F046A27 /* Build configuration list for PBXProject "MoFit" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = F27B0C91F7BBD5C02AE6DAEC;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 106FBA70021D11B32179ADB3 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				FE95E4938DFEA45026C8E0DF /* MoFit */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		5D65EF8BC2CB7A15EB66DD2E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				271806275D315143AE80DEBF /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		19580DF819A93A7F0EABAF87 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C4A1D060C6C37BBC9B3FF096 /* CoachingRecord.swift in Sources */,
+				800ED855F2D1596B4D14FA35 /* Constants.swift in Sources */,
+				0AB3C44EF836C1D3AFA668F2 /* MoFitApp.swift in Sources */,
+				55748063A80D1D2143EA1CB7 /* UserProfile.swift in Sources */,
+				F4EAD80A4D357C876C01AF69 /* WorkoutSession.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		2EA5C86CDF53B6F4BD5FD55D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				INFOPLIST_FILE = MoFit/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		49DC3D1E8994DD4D0395F75E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = MoFit/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mofit.app;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphonesimulator iphoneos";
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		75797C9F70E4E40195E685AF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = MoFit/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mofit.app;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphonesimulator iphoneos";
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		B3DD1671270848AF988FA59E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				INFOPLIST_FILE = MoFit/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		38358F3933F83CBD5EE22FBA /* Build configuration list for PBXNativeTarget "MoFit" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				75797C9F70E4E40195E685AF /* Debug */,
+				49DC3D1E8994DD4D0395F75E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		90B5B19FA49306366F046A27 /* Build configuration list for PBXProject "MoFit" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B3DD1671270848AF988FA59E /* Debug */,
+				2EA5C86CDF53B6F4BD5FD55D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 98E4E2D92979F830AB0BE325 /* Project object */;
+}

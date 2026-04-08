@@ -1,0 +1,29 @@
+name: MoFit
+options:
+  bundleIdPrefix: com.mofit
+  deploymentTarget:
+    iOS: "17.0"
+settings:
+  base:
+    INFOPLIST_FILE: MoFit/Info.plist
+    SWIFT_VERSION: "6.0"
+targets:
+  MoFit:
+    type: application
+    platform: iOS
+    sources:
+      - path: MoFit
+    settings:
+      base:
+        INFOPLIST_FILE: MoFit/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.mofit.app
+        TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTED_PLATFORMS: "iphonesimulator iphoneos"
+        SWIFT_STRICT_CONCURRENCY: minimal
+    info:
+      path: MoFit/Info.plist
+      properties:
+        UILaunchScreen: {}
+        NSCameraUsageDescription: "운동 자세를 분석하기 위해 카메라가 필요합니다."
+        UIUserInterfaceStyle: Dark
+        CFBundleDisplayName: "모핏"
