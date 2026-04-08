@@ -16,9 +16,12 @@
 		878BC063F43644C9B7A7CB85 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8307B24683131AD9EDF7A3B /* OnboardingView.swift */; };
 		8E865551E0EE1EB7E9610A5A /* SquatCounter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95246D7C090673555F87DAB9 /* SquatCounter.swift */; };
 		95C9DA1F43BCB94981006943 /* OpenAIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C570AAD8A413CDAF29D677B /* OpenAIService.swift */; };
+		A2F93C9BB98DCC47DE71C422 /* ResultSummarySheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8D8F5F0C35043230E9DC665 /* ResultSummarySheet.swift */; };
 		C4A1D060C6C37BBC9B3FF096 /* CoachingRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBFE52DF6DF58EE706590F40 /* CoachingRecord.swift */; };
 		D167378EF47F9FF40120CC2D /* OnboardingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BAAE9228AF101D2FEB53444 /* OnboardingViewModel.swift */; };
+		D4B9B11D5700D32BDF15B1CB /* TrackingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 692ECDD4E7165D82475797D5 /* TrackingViewModel.swift */; };
 		DB985923B61AA2E528989B1B /* CameraPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C3593B6A57826BBE3B01590 /* CameraPreview.swift */; };
+		EE1D80F1DC0E71D469F20002 /* TrackingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E0CC799680CB6E6E2F1C340 /* TrackingView.swift */; };
 		F4EAD80A4D357C876C01AF69 /* WorkoutSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6662861C2909AB0275F8B601 /* WorkoutSession.swift */; };
 /* End PBXBuildFile section */
 
@@ -29,11 +32,14 @@
 		2D2C552D9DE24481FE19A1A5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		5C3593B6A57826BBE3B01590 /* CameraPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPreview.swift; sourceTree = "<group>"; };
 		6662861C2909AB0275F8B601 /* WorkoutSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutSession.swift; sourceTree = "<group>"; };
+		692ECDD4E7165D82475797D5 /* TrackingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackingViewModel.swift; sourceTree = "<group>"; };
 		7BAAE9228AF101D2FEB53444 /* OnboardingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingViewModel.swift; sourceTree = "<group>"; };
 		837DBA7BDDA077F9853BEEF3 /* CameraService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraService.swift; sourceTree = "<group>"; };
 		95246D7C090673555F87DAB9 /* SquatCounter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SquatCounter.swift; sourceTree = "<group>"; };
 		987718C2684E8253B354ADE0 /* MoFit.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = MoFit.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		9C570AAD8A413CDAF29D677B /* OpenAIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenAIService.swift; sourceTree = "<group>"; };
+		9E0CC799680CB6E6E2F1C340 /* TrackingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackingView.swift; sourceTree = "<group>"; };
+		B8D8F5F0C35043230E9DC665 /* ResultSummarySheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultSummarySheet.swift; sourceTree = "<group>"; };
 		C8307B24683131AD9EDF7A3B /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		D2A5DF8C3EBAC5F8B45245F0 /* UserProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserProfile.swift; sourceTree = "<group>"; };
 		DBFE52DF6DF58EE706590F40 /* CoachingRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachingRecord.swift; sourceTree = "<group>"; };
@@ -44,6 +50,7 @@
 		03FB781DD47EA6A4B8EAED64 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				C13ED508C6C575DE3733D212 /* Components */,
 				E1594211AE58FF18BC73263B /* Onboarding */,
 				4E2ED6ABF85038EFE70DF687 /* Tracking */,
 			);
@@ -72,6 +79,7 @@
 			isa = PBXGroup;
 			children = (
 				5C3593B6A57826BBE3B01590 /* CameraPreview.swift */,
+				9E0CC799680CB6E6E2F1C340 /* TrackingView.swift */,
 			);
 			path = Tracking;
 			sourceTree = "<group>";
@@ -118,6 +126,14 @@
 			path = Resources;
 			sourceTree = "<group>";
 		};
+		C13ED508C6C575DE3733D212 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				B8D8F5F0C35043230E9DC665 /* ResultSummarySheet.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
 		C7387E3CD8D8E70CEB2DCCB9 /* App */ = {
 			isa = PBXGroup;
 			children = (
@@ -130,6 +146,7 @@
 			isa = PBXGroup;
 			children = (
 				7BAAE9228AF101D2FEB53444 /* OnboardingViewModel.swift */,
+				692ECDD4E7165D82475797D5 /* TrackingViewModel.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -226,7 +243,10 @@
 				D167378EF47F9FF40120CC2D /* OnboardingViewModel.swift in Sources */,
 				95C9DA1F43BCB94981006943 /* OpenAIService.swift in Sources */,
 				6BAF4874A41AF77C466FD9DA /* PoseDetectionService.swift in Sources */,
+				A2F93C9BB98DCC47DE71C422 /* ResultSummarySheet.swift in Sources */,
 				8E865551E0EE1EB7E9610A5A /* SquatCounter.swift in Sources */,
+				EE1D80F1DC0E71D469F20002 /* TrackingView.swift in Sources */,
+				D4B9B11D5700D32BDF15B1CB /* TrackingViewModel.swift in Sources */,
 				55748063A80D1D2143EA1CB7 /* UserProfile.swift in Sources */,
 				F4EAD80A4D357C876C01AF69 /* WorkoutSession.swift in Sources */,
 			);
