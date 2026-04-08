@@ -10,8 +10,10 @@
 		0AB3C44EF836C1D3AFA668F2 /* MoFitApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2165C2EF2125F01671A3B672 /* MoFitApp.swift */; };
 		271806275D315143AE80DEBF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F80EF26D8F75B7E3A0FA097E /* Assets.xcassets */; };
 		55748063A80D1D2143EA1CB7 /* UserProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2A5DF8C3EBAC5F8B45245F0 /* UserProfile.swift */; };
+		5EB1C46354AAB4BE4981725D /* CameraService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 837DBA7BDDA077F9853BEEF3 /* CameraService.swift */; };
 		800ED855F2D1596B4D14FA35 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BDB84C9E2C290F58FF5586D /* Constants.swift */; };
 		C4A1D060C6C37BBC9B3FF096 /* CoachingRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBFE52DF6DF58EE706590F40 /* CoachingRecord.swift */; };
+		DB985923B61AA2E528989B1B /* CameraPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C3593B6A57826BBE3B01590 /* CameraPreview.swift */; };
 		F4EAD80A4D357C876C01AF69 /* WorkoutSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6662861C2909AB0275F8B601 /* WorkoutSession.swift */; };
 /* End PBXBuildFile section */
 
@@ -19,7 +21,9 @@
 		2165C2EF2125F01671A3B672 /* MoFitApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoFitApp.swift; sourceTree = "<group>"; };
 		2BDB84C9E2C290F58FF5586D /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
 		2D2C552D9DE24481FE19A1A5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		5C3593B6A57826BBE3B01590 /* CameraPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPreview.swift; sourceTree = "<group>"; };
 		6662861C2909AB0275F8B601 /* WorkoutSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutSession.swift; sourceTree = "<group>"; };
+		837DBA7BDDA077F9853BEEF3 /* CameraService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraService.swift; sourceTree = "<group>"; };
 		987718C2684E8253B354ADE0 /* MoFit.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = MoFit.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D2A5DF8C3EBAC5F8B45245F0 /* UserProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserProfile.swift; sourceTree = "<group>"; };
 		DBFE52DF6DF58EE706590F40 /* CoachingRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachingRecord.swift; sourceTree = "<group>"; };
@@ -27,6 +31,14 @@
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
+		03FB781DD47EA6A4B8EAED64 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				4E2ED6ABF85038EFE70DF687 /* Tracking */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
 		106FBA70021D11B32179ADB3 /* Products */ = {
 			isa = PBXGroup;
 			children = (
@@ -45,12 +57,28 @@
 			path = Models;
 			sourceTree = "<group>";
 		};
+		4E2ED6ABF85038EFE70DF687 /* Tracking */ = {
+			isa = PBXGroup;
+			children = (
+				5C3593B6A57826BBE3B01590 /* CameraPreview.swift */,
+			);
+			path = Tracking;
+			sourceTree = "<group>";
+		};
 		767EFC2F608B6AB61E5CEDE7 /* Utilities */ = {
 			isa = PBXGroup;
 			children = (
 				2BDB84C9E2C290F58FF5586D /* Constants.swift */,
 			);
 			path = Utilities;
+			sourceTree = "<group>";
+		};
+		8950EBAD2685B8B9F30277DC /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				837DBA7BDDA077F9853BEEF3 /* CameraService.swift */,
+			);
+			path = Services;
 			sourceTree = "<group>";
 		};
 		8B774E3F0826D825B0BA0507 /* MoFit */ = {
@@ -60,7 +88,9 @@
 				C7387E3CD8D8E70CEB2DCCB9 /* App */,
 				3EC24E8012148598B503E6A2 /* Models */,
 				B834586E1A4DC8D4344EB84C /* Resources */,
+				8950EBAD2685B8B9F30277DC /* Services */,
 				767EFC2F608B6AB61E5CEDE7 /* Utilities */,
+				03FB781DD47EA6A4B8EAED64 /* Views */,
 			);
 			path = MoFit;
 			sourceTree = "<group>";
@@ -87,13 +117,6 @@
 				8B774E3F0826D825B0BA0507 /* MoFit */,
 				106FBA70021D11B32179ADB3 /* Products */,
 			);
-			sourceTree = "<group>";
-		};
-		"TEMP_D196E460-BFAD-4F10-815C-0307D647994D" /* Views */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = Views;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -163,6 +186,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DB985923B61AA2E528989B1B /* CameraPreview.swift in Sources */,
+				5EB1C46354AAB4BE4981725D /* CameraService.swift in Sources */,
 				C4A1D060C6C37BBC9B3FF096 /* CoachingRecord.swift in Sources */,
 				800ED855F2D1596B4D14FA35 /* Constants.swift in Sources */,
 				0AB3C44EF836C1D3AFA668F2 /* MoFitApp.swift in Sources */,
