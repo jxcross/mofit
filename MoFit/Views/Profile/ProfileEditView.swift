@@ -6,6 +6,10 @@ struct ProfileEditView: View {
 
     @State private var heightText: String = ""
     @State private var weightText: String = ""
+    @State private var apiKeyText: String = ""
+    @State private var selectedModel: String = ""
+
+    private let availableModels = ["gpt-4o-mini", "gpt-4o", "gpt-4.1-mini", "gpt-4.1-nano"]
 
     var body: some View {
         ZStack {
@@ -44,6 +48,11 @@ struct ProfileEditView: View {
                             .background(AppColors.surfaceLight)
 
                         workoutSettingsSection
+
+                        Divider()
+                            .background(AppColors.surfaceLight)
+
+                        aiSettingsSection
                     }
                     .padding(.horizontal, 20)
                 }
@@ -58,6 +67,8 @@ struct ProfileEditView: View {
         .onAppear {
             heightText = profile.heightCm > 0 ? String(format: "%.0f", profile.heightCm) : ""
             weightText = profile.weightKg > 0 ? String(format: "%.0f", profile.weightKg) : ""
+            apiKeyText = UserDefaults.standard.string(forKey: "openai_api_key") ?? ""
+            selectedModel = UserDefaults.standard.string(forKey: "openai_model") ?? AppConstants.openAIModel
         }
     }
 
@@ -228,10 +239,59 @@ struct ProfileEditView: View {
         }
     }
 
+    // MARK: - AI Settings
+
+    private var aiSettingsSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("AI 설정")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(AppColors.textPrimary)
+
+            VStack(alignment: .leading, spacing: 6) {
+                Text("OpenAI API Key")
+                    .font(.caption)
+                    .foregroundStyle(AppColors.textSecondary)
+
+                SecureField("sk-...", text: $apiKeyText)
+                    .foregroundStyle(AppColors.textPrimary)
+                    .padding()
+                    .background(AppColors.surface, in: RoundedRectangle(cornerRadius: 12))
+                    .autocorrectionDisabled()
+                    .textInputAutocapitalization(.never)
+            }
+
+            VStack(alignment: .leading, spacing: 6) {
+                Text("모델")
+                    .font(.caption)
+                    .foregroundStyle(AppColors.textSecondary)
+
+                HStack(spacing: 8) {
+                    ForEach(availableModels, id: \.self) { model in
+                        Button {
+                            selectedModel = model
+                        } label: {
+                            Text(model.replacingOccurrences(of: "gpt-", with: ""))
+                                .font(.caption.weight(.medium))
+                                .foregroundStyle(selectedModel == model ? .black : AppColors.textPrimary)
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 8)
+                                .background(
+                                    selectedModel == model ? AppColors.accent : AppColors.surface,
+                                    in: RoundedRectangle(cornerRadius: 8)
+                                )
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     // MARK: - Save Button
 
     private var saveButton: some View {
         Button {
+            UserDefaults.standard.set(apiKeyText, forKey: "openai_api_key")
+            UserDefaults.standard.set(selectedModel, forKey: "openai_model")
             dismiss()
         } label: {
             Text("저장")

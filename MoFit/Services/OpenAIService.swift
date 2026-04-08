@@ -25,7 +25,7 @@ class OpenAIService {
         profile: UserProfile,
         recentSessions: [WorkoutSession]
     ) async throws -> String {
-        let apiKey = AppConstants.openAIAPIKey
+        let apiKey = UserDefaults.standard.string(forKey: "openai_api_key") ?? AppConstants.openAIAPIKey
         guard !apiKey.isEmpty else { throw OpenAIError.apiKeyMissing }
 
         let url = URL(string: "https://api.openai.com/v1/chat/completions")!
@@ -56,7 +56,7 @@ class OpenAIService {
         let userMessage = buildUserMessage(type: type, profile: profile, recentSessions: recentSessions)
 
         let body: [String: Any] = [
-            "model": AppConstants.openAIModel,
+            "model": UserDefaults.standard.string(forKey: "openai_model") ?? AppConstants.openAIModel,
             "max_tokens": 300,
             "messages": [
                 ["role": "system", "content": systemPrompt],
