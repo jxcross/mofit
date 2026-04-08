@@ -42,7 +42,7 @@ struct CoachingView: View {
     // MARK: - Remaining Badge
 
     private var remainingBadge: some View {
-        Text("오늘 \(viewModel.remainingCount)/\(AppConstants.maxCoachingPerDay) 남음")
+        Text("오늘 \(viewModel.remainingCount)/\(viewModel.maxPerDay) 남음")
             .font(.subheadline.weight(.semibold))
             .foregroundStyle(.black)
             .padding(.horizontal, 16)

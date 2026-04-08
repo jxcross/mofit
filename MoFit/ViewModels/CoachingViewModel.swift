@@ -10,7 +10,8 @@ struct WorkoutRecommendation {
 @MainActor
 class CoachingViewModel {
     var todayCoachings: [CoachingRecord] = []
-    var remainingCount: Int = AppConstants.maxCoachingPerDay
+    var remainingCount: Int = 2
+    var maxPerDay: Int = 2
     var isLoading: Bool = false
     var errorMessage: String?
     var hasTodayWorkout: Bool = false
@@ -35,11 +36,15 @@ class CoachingViewModel {
 
         do {
             todayCoachings = try context.fetch(coachingDescriptor)
-            remainingCount = AppConstants.maxCoachingPerDay - todayCoachings.count
+            let saved = UserDefaults.standard.integer(forKey: "max_coaching_per_day")
+            maxPerDay = saved > 0 ? saved : AppConstants.maxCoachingPerDay
+            remainingCount = maxPerDay - todayCoachings.count
             hasTodayWorkout = !(try context.fetch(sessionDescriptor)).isEmpty
         } catch {
             todayCoachings = []
-            remainingCount = AppConstants.maxCoachingPerDay
+            let saved = UserDefaults.standard.integer(forKey: "max_coaching_per_day")
+            maxPerDay = saved > 0 ? saved : AppConstants.maxCoachingPerDay
+            remainingCount = maxPerDay
             hasTodayWorkout = false
         }
     }

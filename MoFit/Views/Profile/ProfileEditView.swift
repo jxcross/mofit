@@ -8,8 +8,11 @@ struct ProfileEditView: View {
     @State private var weightText: String = ""
     @State private var apiKeyText: String = ""
     @State private var selectedModel: String = ""
+    @State private var maxCoachingPerDay: Int = 2
 
     private let availableModels = ["gpt-4o-mini", "gpt-4o", "gpt-4.1-mini", "gpt-4.1-nano"]
+
+    private var hasApiKey: Bool { !apiKeyText.isEmpty }
 
     var body: some View {
         ZStack {
@@ -69,6 +72,8 @@ struct ProfileEditView: View {
             weightText = profile.weightKg > 0 ? String(format: "%.0f", profile.weightKg) : ""
             apiKeyText = UserDefaults.standard.string(forKey: "openai_api_key") ?? ""
             selectedModel = UserDefaults.standard.string(forKey: "openai_model") ?? AppConstants.openAIModel
+            let saved = UserDefaults.standard.integer(forKey: "max_coaching_per_day")
+            maxCoachingPerDay = saved > 0 ? saved : AppConstants.maxCoachingPerDay
         }
     }
 
@@ -247,6 +252,46 @@ struct ProfileEditView: View {
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(AppColors.textPrimary)
 
+            // 하루 코칭 횟수
+            VStack(alignment: .leading, spacing: 6) {
+                Text("하루 코칭 횟수")
+                    .font(.caption)
+                    .foregroundStyle(AppColors.textSecondary)
+
+                HStack {
+                    HStack(spacing: 16) {
+                        Button { if maxCoachingPerDay > 1 { maxCoachingPerDay -= 1 } } label: {
+                            Image(systemName: "minus.circle.fill")
+                                .font(.title3)
+                                .foregroundStyle(hasApiKey && maxCoachingPerDay > 1 ? AppColors.accent : AppColors.textSecondary.opacity(0.3))
+                        }
+                        .disabled(!hasApiKey || maxCoachingPerDay <= 1)
+
+                        Text("\(maxCoachingPerDay)회")
+                            .font(.body.weight(.bold).monospacedDigit())
+                            .foregroundStyle(AppColors.textPrimary)
+                            .frame(width: 40)
+
+                        Button { if maxCoachingPerDay < 20 { maxCoachingPerDay += 1 } } label: {
+                            Image(systemName: "plus.circle.fill")
+                                .font(.title3)
+                                .foregroundStyle(hasApiKey && maxCoachingPerDay < 20 ? AppColors.accent : AppColors.textSecondary.opacity(0.3))
+                        }
+                        .disabled(!hasApiKey || maxCoachingPerDay >= 20)
+                    }
+
+                    Spacer()
+
+                    if !hasApiKey {
+                        Text("API Key 필요")
+                            .font(.caption2)
+                            .foregroundStyle(.orange)
+                    }
+                }
+                .padding()
+                .background(AppColors.surface, in: RoundedRectangle(cornerRadius: 12))
+            }
+
             VStack(alignment: .leading, spacing: 6) {
                 Text("OpenAI API Key")
                     .font(.caption)
@@ -292,6 +337,7 @@ struct ProfileEditView: View {
         Button {
             UserDefaults.standard.set(apiKeyText, forKey: "openai_api_key")
             UserDefaults.standard.set(selectedModel, forKey: "openai_model")
+            UserDefaults.standard.set(maxCoachingPerDay, forKey: "max_coaching_per_day")
             dismiss()
         } label: {
             Text("저장")
