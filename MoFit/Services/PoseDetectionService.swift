@@ -1,5 +1,6 @@
 import Vision
 import CoreMedia
+import ImageIO
 
 struct DetectedBody {
     var joints: [VNHumanBodyPoseObservation.JointName: CGPoint]
@@ -18,9 +19,13 @@ class PoseDetectionService {
 
     private let visionQueue = DispatchQueue(label: "com.mofit.visionProcessing", qos: .userInteractive)
 
+    // Front camera in portrait: native image is landscape-right, so orientation is .right
+    // This tells Vision how to interpret the pixel buffer orientation
+    private let imageOrientation: CGImagePropertyOrientation = .right
+
     func detectPose(in sampleBuffer: CMSampleBuffer, viewSize: CGSize) {
         let request = VNDetectHumanBodyPoseRequest()
-        let handler = VNImageRequestHandler(cmSampleBuffer: sampleBuffer)
+        let handler = VNImageRequestHandler(cmSampleBuffer: sampleBuffer, orientation: imageOrientation)
 
         visionQueue.async { [weak self] in
             try? handler.perform([request])
@@ -30,24 +35,7 @@ class PoseDetectionService {
                 return
             }
 
-            let allJointNames: [VNHumanBodyPoseObservation.JointName] = [
-                .nose, .leftEye, .rightEye, .leftEar, .rightEar,
-                .leftShoulder, .rightShoulder, .leftElbow, .rightElbow,
-                .leftWrist, .rightWrist, .leftHip, .rightHip,
-                .leftKnee, .rightKnee, .leftAnkle, .rightAnkle,
-                .neck, .root
-            ]
-
-            var joints: [VNHumanBodyPoseObservation.JointName: CGPoint] = [:]
-            for jointName in allJointNames {
-                guard let point = try? observation.recognizedPoint(jointName),
-                      point.confidence >= AppConstants.poseConfidenceThreshold else { continue }
-
-                let screenX = viewSize.width - (point.location.x * viewSize.width)
-                let screenY = (1 - point.location.y) * viewSize.height
-                joints[jointName] = CGPoint(x: screenX, y: screenY)
-            }
-
+            let joints = self?.extractJoints(from: observation, viewSize: viewSize) ?? [:]
             let body = DetectedBody(joints: joints, confidence: observation.confidence)
             DispatchQueue.main.async { self?.detectedBody = body }
         }
@@ -55,7 +43,7 @@ class PoseDetectionService {
 
     func detectHand(in sampleBuffer: CMSampleBuffer) {
         let request = VNDetectHumanHandPoseRequest()
-        let handler = VNImageRequestHandler(cmSampleBuffer: sampleBuffer)
+        let handler = VNImageRequestHandler(cmSampleBuffer: sampleBuffer, orientation: imageOrientation)
 
         visionQueue.async { [weak self] in
             try? handler.perform([request])
@@ -74,37 +62,17 @@ class PoseDetectionService {
     func detectBoth(in sampleBuffer: CMSampleBuffer, viewSize: CGSize) {
         let poseRequest = VNDetectHumanBodyPoseRequest()
         let handRequest = VNDetectHumanHandPoseRequest()
-        let handler = VNImageRequestHandler(cmSampleBuffer: sampleBuffer)
+        let handler = VNImageRequestHandler(cmSampleBuffer: sampleBuffer, orientation: imageOrientation)
 
         visionQueue.async { [weak self] in
             try? handler.perform([poseRequest, handRequest])
 
-            // Process pose
             let body: DetectedBody? = {
                 guard let observation = poseRequest.results?.first else { return nil }
-
-                let allJointNames: [VNHumanBodyPoseObservation.JointName] = [
-                    .nose, .leftEye, .rightEye, .leftEar, .rightEar,
-                    .leftShoulder, .rightShoulder, .leftElbow, .rightElbow,
-                    .leftWrist, .rightWrist, .leftHip, .rightHip,
-                    .leftKnee, .rightKnee, .leftAnkle, .rightAnkle,
-                    .neck, .root
-                ]
-
-                var joints: [VNHumanBodyPoseObservation.JointName: CGPoint] = [:]
-                for jointName in allJointNames {
-                    guard let point = try? observation.recognizedPoint(jointName),
-                          point.confidence >= AppConstants.poseConfidenceThreshold else { continue }
-
-                    let screenX = viewSize.width - (point.location.x * viewSize.width)
-                    let screenY = (1 - point.location.y) * viewSize.height
-                    joints[jointName] = CGPoint(x: screenX, y: screenY)
-                }
-
+                let joints = self?.extractJoints(from: observation, viewSize: viewSize) ?? [:]
                 return DetectedBody(joints: joints, confidence: observation.confidence)
             }()
 
-            // Process hand
             let hand: DetectedHand? = {
                 guard let observation = handRequest.results?.first else { return nil }
                 return DetectedHand(isOpenPalm: Self.isOpenPalm(observation: observation), confidence: observation.confidence)
@@ -117,15 +85,40 @@ class PoseDetectionService {
         }
     }
 
+    // MARK: - Joint Extraction
+
+    private func extractJoints(from observation: VNHumanBodyPoseObservation, viewSize: CGSize) -> [VNHumanBodyPoseObservation.JointName: CGPoint] {
+        let allJointNames: [VNHumanBodyPoseObservation.JointName] = [
+            .nose, .leftEye, .rightEye, .leftEar, .rightEar,
+            .leftShoulder, .rightShoulder, .leftElbow, .rightElbow,
+            .leftWrist, .rightWrist, .leftHip, .rightHip,
+            .leftKnee, .rightKnee, .leftAnkle, .rightAnkle,
+            .neck, .root
+        ]
+
+        var joints: [VNHumanBodyPoseObservation.JointName: CGPoint] = [:]
+        for jointName in allJointNames {
+            guard let point = try? observation.recognizedPoint(jointName),
+                  point.confidence >= AppConstants.poseConfidenceThreshold else { continue }
+
+            // Vision returns normalized coords (0-1) with origin at bottom-left
+            // With orientation .right, Vision already accounts for portrait rotation
+            // Mirror X for front camera (preview is mirrored with isVideoMirrored)
+            let screenX = (1 - point.location.x) * viewSize.width
+            let screenY = (1 - point.location.y) * viewSize.height
+            joints[jointName] = CGPoint(x: screenX, y: screenY)
+        }
+
+        return joints
+    }
+
     // MARK: - Palm Detection
 
     private static func isOpenPalm(observation: VNHumanHandPoseObservation) -> Bool {
         guard observation.confidence >= AppConstants.handConfidenceThreshold else { return false }
 
-        // Thumb uses MCP-IP-TIP (different joint structure: CMC-MCP-IP-TIP)
         let thumbJoints: (VNHumanHandPoseObservation.JointName, VNHumanHandPoseObservation.JointName, VNHumanHandPoseObservation.JointName) = (.thumbMP, .thumbIP, .thumbTip)
 
-        // Other fingers use PIP-DIP-TIP
         let fingerJoints: [(VNHumanHandPoseObservation.JointName, VNHumanHandPoseObservation.JointName, VNHumanHandPoseObservation.JointName)] = [
             (.indexPIP, .indexDIP, .indexTip),
             (.middlePIP, .middleDIP, .middleTip),
@@ -133,11 +126,9 @@ class PoseDetectionService {
             (.littlePIP, .littleDIP, .littleTip)
         ]
 
-        // Check thumb
         guard let angle = jointAngle(observation: observation, a: thumbJoints.0, b: thumbJoints.1, c: thumbJoints.2),
               angle >= AppConstants.palmFingerExtendedAngle else { return false }
 
-        // Check other fingers
         for (pip, dip, tip) in fingerJoints {
             guard let angle = jointAngle(observation: observation, a: pip, b: dip, c: tip),
                   angle >= AppConstants.palmFingerExtendedAngle else { return false }

@@ -5,7 +5,6 @@ import QuartzCore
 @Observable
 class CameraService: NSObject, @unchecked Sendable {
     var isRunning = false
-    var previewLayer: AVCaptureVideoPreviewLayer?
     var onFrameCaptured: ((CMSampleBuffer) -> Void)?
 
     let captureSession = AVCaptureSession()
@@ -54,19 +53,7 @@ class CameraService: NSObject, @unchecked Sendable {
             return
         }
         captureSession.addOutput(output)
-
-        if let connection = output.connection(with: .video) {
-            connection.videoRotationAngle = 90  // portrait
-        }
-
         captureSession.commitConfiguration()
-
-        DispatchQueue.main.async {
-            let layer = AVCaptureVideoPreviewLayer(session: self.captureSession)
-            layer.videoGravity = .resizeAspectFill
-            layer.connection?.videoRotationAngle = 90
-            self.previewLayer = layer
-        }
     }
 }
 

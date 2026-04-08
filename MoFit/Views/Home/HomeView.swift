@@ -1,6 +1,20 @@
 import SwiftUI
 import SwiftData
 
+struct ExerciseType: Identifiable {
+    let id: String
+    let name: String
+    let icon: String
+    let isAvailable: Bool
+}
+
+private let exerciseTypes: [ExerciseType] = [
+    ExerciseType(id: "squat", name: "스쿼트", icon: "figure.strengthtraining.traditional", isAvailable: true),
+    ExerciseType(id: "pushup", name: "푸쉬업", icon: "figure.cooldown", isAvailable: false),
+    ExerciseType(id: "lunge", name: "런지", icon: "figure.walk", isAvailable: false),
+    ExerciseType(id: "plank", name: "플랭크", icon: "figure.core.training", isAvailable: false),
+]
+
 struct HomeView: View {
     @Binding var startWorkoutTrigger: Bool
 
@@ -13,6 +27,7 @@ struct HomeView: View {
     @State private var showResult = false
     @State private var completedSession: WorkoutSession?
     @State private var previousSession: WorkoutSession?
+    @State private var selectedExercise: String = "squat"
 
     private var profile: UserProfile? { profiles.first }
 
@@ -26,13 +41,15 @@ struct HomeView: View {
                     .padding(.top, 8)
 
                 ScrollView {
-                    VStack(spacing: 24) {
-                        summaryCard
+                    VStack(spacing: 20) {
+                        exerciseSelector
                         startButton
-                        todaySetRecords
+                        todayRecordCard
+                        exerciseGrid
                     }
                     .padding(.horizontal, 20)
-                    .padding(.top, 24)
+                    .padding(.top, 20)
+                    .padding(.bottom, 32)
                 }
             }
         }
@@ -70,51 +87,34 @@ struct HomeView: View {
 
     private var topBar: some View {
         HStack {
-            Button { showProfileEdit = true } label: {
-                Image(systemName: "gearshape.fill")
-                    .font(.title3)
-                    .foregroundStyle(AppColors.textSecondary)
-            }
-
-            Spacer()
-
             Text("모핏")
-                .font(.title3.weight(.bold))
-                .foregroundStyle(AppColors.accent)
+                .font(.title2.weight(.bold))
+                .foregroundStyle(AppColors.textPrimary)
 
             Spacer()
 
-            VStack(alignment: .trailing, spacing: 2) {
-                Text(displayName)
-                    .font(.subheadline)
-                    .foregroundStyle(AppColors.textPrimary)
-                Text(todayDateString)
-                    .font(.caption)
+            Button { showProfileEdit = true } label: {
+                Image(systemName: "person.circle")
+                    .font(.title2)
                     .foregroundStyle(AppColors.textSecondary)
             }
         }
     }
 
-    // MARK: - Summary Card
+    // MARK: - Exercise Selector Pill
 
-    private var summaryCard: some View {
-        Group {
-            if viewModel.todaySessions.isEmpty {
-                Text("아직 오늘 운동 기록이 없어요")
-                    .font(.body)
-                    .foregroundStyle(AppColors.textSecondary)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 24)
-                    .background(AppColors.surface, in: RoundedRectangle(cornerRadius: 14))
-            } else {
-                Text("\(viewModel.todayTotalSets)세트 · \(viewModel.todayTotalReps)개 · \(viewModel.todayTotalDuration / 60)분")
-                    .font(.title3.weight(.semibold))
-                    .foregroundStyle(AppColors.textPrimary)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 24)
-                    .background(AppColors.surface, in: RoundedRectangle(cornerRadius: 14))
-            }
+    private var exerciseSelector: some View {
+        HStack(spacing: 6) {
+            Text(exerciseTypes.first { $0.id == selectedExercise }?.name ?? "스쿼트")
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(AppColors.textPrimary)
+            Image(systemName: "chevron.down")
+                .font(.caption2.weight(.semibold))
+                .foregroundStyle(AppColors.textSecondary)
         }
+        .padding(.horizontal, 20)
+        .padding(.vertical, 10)
+        .background(AppColors.surface, in: Capsule())
     }
 
     // MARK: - Start Button
@@ -124,55 +124,111 @@ struct HomeView: View {
             showTracking = true
         } label: {
             Text("운동 시작")
-                .font(.title2.weight(.bold))
+                .font(.title3.weight(.bold))
                 .foregroundStyle(.black)
                 .frame(maxWidth: .infinity)
-                .frame(height: 60)
-                .background(AppColors.accent, in: RoundedRectangle(cornerRadius: 16))
+                .frame(height: 56)
+                .background(AppColors.accent, in: RoundedRectangle(cornerRadius: 14))
         }
     }
 
-    // MARK: - Today Set Records
+    // MARK: - Today Record Card
 
-    @ViewBuilder
-    private var todaySetRecords: some View {
-        if !viewModel.todaySessions.isEmpty {
-            VStack(alignment: .leading, spacing: 16) {
-                ForEach(viewModel.todaySessions, id: \.date) { session in
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text(sessionTimeString(session.date))
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(AppColors.textSecondary)
+    private var todayRecordCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("오늘의 기록")
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(AppColors.textSecondary)
 
-                        ForEach(Array(session.setReps.enumerated()), id: \.offset) { index, reps in
-                            HStack {
-                                Text("세트 \(index + 1)")
-                                    .foregroundStyle(AppColors.textSecondary)
-                                Spacer()
-                                Text("\(reps)개")
-                                    .foregroundStyle(AppColors.textPrimary)
+            if viewModel.todaySessions.isEmpty {
+                Text("첫 운동을 시작해보세요!")
+                    .font(.body)
+                    .foregroundStyle(AppColors.textSecondary)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 12)
+            } else {
+                VStack(spacing: 8) {
+                    HStack {
+                        Text("\(viewModel.todayTotalSets)세트 · \(viewModel.todayTotalReps)개 · \(viewModel.todayTotalDuration / 60)분")
+                            .font(.body.weight(.semibold))
+                            .foregroundStyle(AppColors.textPrimary)
+                        Spacer()
+                    }
+
+                    ForEach(viewModel.todaySessions, id: \.date) { session in
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(sessionTimeString(session.date))
+                                .font(.caption)
+                                .foregroundStyle(AppColors.textSecondary)
+
+                            ForEach(Array(session.setReps.enumerated()), id: \.offset) { index, reps in
+                                HStack {
+                                    Text("세트 \(index + 1)")
+                                        .font(.subheadline)
+                                        .foregroundStyle(AppColors.textSecondary)
+                                    Spacer()
+                                    Text("\(reps)개")
+                                        .font(.subheadline.weight(.medium))
+                                        .foregroundStyle(AppColors.textPrimary)
+                                }
                             }
-                            .font(.body)
                         }
                     }
                 }
             }
-            .padding(.top, 8)
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(AppColors.surface, in: RoundedRectangle(cornerRadius: 14))
+    }
+
+    // MARK: - Exercise Grid
+
+    private var exerciseGrid: some View {
+        VStack(spacing: 16) {
+            Text("운동 선택")
+                .font(.body.weight(.semibold))
+                .foregroundStyle(AppColors.textPrimary)
+
+            LazyVGrid(columns: [
+                GridItem(.flexible(), spacing: 12),
+                GridItem(.flexible(), spacing: 12)
+            ], spacing: 12) {
+                ForEach(exerciseTypes) { exercise in
+                    exerciseCard(exercise)
+                }
+            }
         }
     }
 
+    private func exerciseCard(_ exercise: ExerciseType) -> some View {
+        let isSelected = exercise.id == selectedExercise
+
+        return Button {
+            guard exercise.isAvailable else { return }
+            selectedExercise = exercise.id
+        } label: {
+            VStack(spacing: 10) {
+                Image(systemName: exercise.icon)
+                    .font(.system(size: 36))
+                    .foregroundStyle(isSelected ? AppColors.accent : (exercise.isAvailable ? AppColors.textSecondary : AppColors.textSecondary.opacity(0.4)))
+
+                Text(exercise.name)
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(isSelected ? AppColors.accent : (exercise.isAvailable ? AppColors.textPrimary : AppColors.textSecondary.opacity(0.4)))
+            }
+            .frame(maxWidth: .infinity)
+            .frame(height: 110)
+            .background(AppColors.surface, in: RoundedRectangle(cornerRadius: 14))
+            .overlay(
+                RoundedRectangle(cornerRadius: 14)
+                    .stroke(isSelected ? AppColors.accent : Color.clear, lineWidth: 1.5)
+            )
+        }
+        .disabled(!exercise.isAvailable)
+    }
+
     // MARK: - Helpers
-
-    private var displayName: String {
-        guard let goal = profile?.goal, !goal.isEmpty else { return "사용자" }
-        return goal.components(separatedBy: " ").first ?? "사용자"
-    }
-
-    private var todayDateString: String {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "M/d"
-        return formatter.string(from: Date())
-    }
 
     private func sessionTimeString(_ date: Date) -> String {
         let formatter = DateFormatter()
