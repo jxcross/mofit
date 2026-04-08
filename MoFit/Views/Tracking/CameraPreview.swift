@@ -10,6 +10,8 @@ struct CameraPreview: UIViewRepresentable {
         let layer = AVCaptureVideoPreviewLayer(session: session)
         layer.videoGravity = .resizeAspectFill
         layer.connection?.videoRotationAngle = 90
+        layer.connection?.automaticallyAdjustsVideoMirroring = false
+        layer.connection?.isVideoMirrored = true
         view.layer.addSublayer(layer)
         context.coordinator.previewLayer = layer
         return view
