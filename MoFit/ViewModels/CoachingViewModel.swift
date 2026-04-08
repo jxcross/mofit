@@ -1,6 +1,11 @@
 import Foundation
 import SwiftData
 
+struct WorkoutRecommendation {
+    var sets: Int
+    var reps: Int
+}
+
 @Observable
 @MainActor
 class CoachingViewModel {
@@ -9,6 +14,7 @@ class CoachingViewModel {
     var isLoading: Bool = false
     var errorMessage: String?
     var hasTodayWorkout: Bool = false
+    var lastRecommendation: WorkoutRecommendation?
 
     func loadToday(context: ModelContext) {
         let startOfDay = Calendar.current.startOfDay(for: Date())
@@ -71,10 +77,27 @@ class CoachingViewModel {
             let record = CoachingRecord(type: type.rawValue, message: message)
             context.insert(record)
             loadToday(context: context)
+
+            // "운동 전 코칭"에서 추천값 파싱: [추천: N세트 M개]
+            if type == .before {
+                lastRecommendation = Self.parseRecommendation(from: message)
+            }
         } catch {
             errorMessage = error.localizedDescription
         }
 
         isLoading = false
+    }
+
+    /// "[추천: 3세트 15개]" 형식에서 세트/횟수 파싱
+    static func parseRecommendation(from message: String) -> WorkoutRecommendation? {
+        let pattern = #"\[추천:\s*(\d+)\s*세트\s*(\d+)\s*개\]"#
+        guard let regex = try? NSRegularExpression(pattern: pattern),
+              let match = regex.firstMatch(in: message, range: NSRange(message.startIndex..., in: message)),
+              let setsRange = Range(match.range(at: 1), in: message),
+              let repsRange = Range(match.range(at: 2), in: message),
+              let sets = Int(message[setsRange]),
+              let reps = Int(message[repsRange]) else { return nil }
+        return WorkoutRecommendation(sets: sets, reps: reps)
     }
 }

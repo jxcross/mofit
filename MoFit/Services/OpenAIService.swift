@@ -34,12 +34,24 @@ class OpenAIService {
         request.setValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
 
-        let systemPrompt = """
-            당신은 전문 운동 코치입니다. 사용자의 프로필과 최근 운동 기록을 바탕으로 맞춤형 코칭을 제공합니다.
-            - 간결하고 동기부여가 되는 톤으로 답변하세요.
-            - 구체적인 조언을 포함하세요.
-            - 3-5문장으로 답변하세요.
-            """
+        let systemPrompt: String
+        if type == .before {
+            systemPrompt = """
+                당신은 전문 운동 코치입니다. 사용자의 프로필과 최근 운동 기록을 바탕으로 맞춤형 코칭을 제공합니다.
+                - 간결하고 동기부여가 되는 톤으로 답변하세요.
+                - 구체적인 조언을 포함하세요.
+                - 3-5문장으로 답변하세요.
+                - 반드시 마지막 줄에 추천 운동량을 다음 형식으로 포함하세요: [추천: N세트 M개]
+                  예: [추천: 3세트 15개] 또는 [추천: 4세트 20개]
+                """
+        } else {
+            systemPrompt = """
+                당신은 전문 운동 코치입니다. 사용자의 프로필과 최근 운동 기록을 바탕으로 맞춤형 코칭을 제공합니다.
+                - 간결하고 동기부여가 되는 톤으로 답변하세요.
+                - 구체적인 조언을 포함하세요.
+                - 3-5문장으로 답변하세요.
+                """
+        }
 
         let userMessage = buildUserMessage(type: type, profile: profile, recentSessions: recentSessions)
 

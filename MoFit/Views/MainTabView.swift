@@ -3,15 +3,21 @@ import SwiftUI
 struct MainTabView: View {
     @State private var selectedTab: Int = 0
     @State private var shouldStartWorkout: Bool = false
+    @State private var targetSets: Int = AppConstants.defaultTargetSets
+    @State private var targetRepsPerSet: Int = AppConstants.defaultTargetReps
 
     var body: some View {
         TabView(selection: $selectedTab) {
-            HomeView(startWorkoutTrigger: $shouldStartWorkout)
-                .tabItem {
-                    Image(systemName: "house.fill")
-                    Text("홈")
-                }
-                .tag(0)
+            HomeView(
+                startWorkoutTrigger: $shouldStartWorkout,
+                targetSets: $targetSets,
+                targetRepsPerSet: $targetRepsPerSet
+            )
+            .tabItem {
+                Image(systemName: "house.fill")
+                Text("홈")
+            }
+            .tag(0)
 
             RecordsView {
                 shouldStartWorkout = true
@@ -23,12 +29,15 @@ struct MainTabView: View {
             }
             .tag(1)
 
-            CoachingView()
-                .tabItem {
-                    Image(systemName: "brain.fill")
-                    Text("AI코칭")
-                }
-                .tag(2)
+            CoachingView(
+                targetSets: $targetSets,
+                targetRepsPerSet: $targetRepsPerSet
+            )
+            .tabItem {
+                Image(systemName: "brain.fill")
+                Text("AI코칭")
+            }
+            .tag(2)
         }
         .tint(AppColors.accent)
     }

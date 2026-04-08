@@ -26,6 +26,12 @@ class TrackingViewModel {
     var bodyJoints: [VNHumanBodyPoseObservation.JointName: CGPoint] = [:]
     var viewSize: CGSize = .zero
     var showFullBodyWarning: Bool = false
+    var workoutFinished: Bool = false
+
+    // MARK: - Targets
+
+    let targetSets: Int
+    let targetRepsPerSet: Int
 
     // MARK: - Services
 
@@ -49,8 +55,14 @@ class TrackingViewModel {
 
     // MARK: - Init
 
-    init(restDuration: Int = AppConstants.defaultRestDuration) {
+    init(
+        restDuration: Int = AppConstants.defaultRestDuration,
+        targetSets: Int = AppConstants.defaultTargetSets,
+        targetRepsPerSet: Int = AppConstants.defaultTargetReps
+    ) {
         self.restDuration = restDuration
+        self.targetSets = targetSets
+        self.targetRepsPerSet = targetRepsPerSet
     }
 
     // MARK: - Session Lifecycle
@@ -151,6 +163,12 @@ class TrackingViewModel {
 
                 let totalJointCount = 19
                 showFullBodyWarning = body.joints.count < totalJointCount / 2
+
+                // 목표 횟수 도달 시 자동 세트 완료
+                if currentSetReps >= targetRepsPerSet {
+                    completeSet()
+                    return
+                }
             } else {
                 if frameLostTime == nil {
                     frameLostTime = Date()
@@ -249,6 +267,13 @@ class TrackingViewModel {
             Task { @MainActor in
                 guard let self else { return }
                 self.setCompleteTimer = nil
+
+                // 모든 목표 세트 완료 시 자동 종료
+                if self.completedSets.count >= self.targetSets {
+                    self.workoutFinished = true
+                    return
+                }
+
                 self.currentSetNumber += 1
                 self.startResting()
             }

@@ -28,6 +28,8 @@ struct HomeView: View {
     @State private var completedSession: WorkoutSession?
     @State private var previousSession: WorkoutSession?
     @State private var selectedExercise: String = "squat"
+    @Binding var targetSets: Int
+    @Binding var targetRepsPerSet: Int
 
     private var profile: UserProfile? { profiles.first }
 
@@ -43,6 +45,7 @@ struct HomeView: View {
                 ScrollView {
                     VStack(spacing: 20) {
                         exerciseSelector
+                        workoutConfigCard
                         startButton
                         todayRecordCard
                         exerciseGrid
@@ -62,7 +65,11 @@ struct HomeView: View {
             }
         }
         .fullScreenCover(isPresented: $showTracking, onDismiss: onTrackingDismissed) {
-            TrackingView(restDuration: profile?.restDurationSeconds ?? AppConstants.defaultRestDuration) { session in
+            TrackingView(
+                restDuration: profile?.restDurationSeconds ?? AppConstants.defaultRestDuration,
+                targetSets: targetSets,
+                targetRepsPerSet: targetRepsPerSet
+            ) { session in
                 completedSession = session
                 showTracking = false
             }
@@ -115,6 +122,70 @@ struct HomeView: View {
         .padding(.horizontal, 20)
         .padding(.vertical, 10)
         .background(AppColors.surface, in: Capsule())
+    }
+
+    // MARK: - Workout Config
+
+    private var workoutConfigCard: some View {
+        VStack(spacing: 14) {
+            HStack {
+                Text("세트 수")
+                    .font(.subheadline)
+                    .foregroundStyle(AppColors.textSecondary)
+                Spacer()
+                HStack(spacing: 16) {
+                    Button { if targetSets > 1 { targetSets -= 1 } } label: {
+                        Image(systemName: "minus.circle.fill")
+                            .font(.title3)
+                            .foregroundStyle(targetSets > 1 ? AppColors.accent : AppColors.textSecondary.opacity(0.3))
+                    }
+                    .disabled(targetSets <= 1)
+
+                    Text("\(targetSets)")
+                        .font(.title3.weight(.bold).monospacedDigit())
+                        .foregroundStyle(AppColors.textPrimary)
+                        .frame(width: 30)
+
+                    Button { if targetSets < 10 { targetSets += 1 } } label: {
+                        Image(systemName: "plus.circle.fill")
+                            .font(.title3)
+                            .foregroundStyle(targetSets < 10 ? AppColors.accent : AppColors.textSecondary.opacity(0.3))
+                    }
+                    .disabled(targetSets >= 10)
+                }
+            }
+
+            Divider().background(AppColors.surfaceLight)
+
+            HStack {
+                Text("세트당 횟수")
+                    .font(.subheadline)
+                    .foregroundStyle(AppColors.textSecondary)
+                Spacer()
+                HStack(spacing: 16) {
+                    Button { if targetRepsPerSet > 5 { targetRepsPerSet -= 5 } } label: {
+                        Image(systemName: "minus.circle.fill")
+                            .font(.title3)
+                            .foregroundStyle(targetRepsPerSet > 5 ? AppColors.accent : AppColors.textSecondary.opacity(0.3))
+                    }
+                    .disabled(targetRepsPerSet <= 5)
+
+                    Text("\(targetRepsPerSet)")
+                        .font(.title3.weight(.bold).monospacedDigit())
+                        .foregroundStyle(AppColors.textPrimary)
+                        .frame(width: 30)
+
+                    Button { if targetRepsPerSet < 50 { targetRepsPerSet += 5 } } label: {
+                        Image(systemName: "plus.circle.fill")
+                            .font(.title3)
+                            .foregroundStyle(targetRepsPerSet < 50 ? AppColors.accent : AppColors.textSecondary.opacity(0.3))
+                    }
+                    .disabled(targetRepsPerSet >= 50)
+                }
+            }
+        }
+        .padding(16)
+        .background(AppColors.surface, in: RoundedRectangle(cornerRadius: 14))
     }
 
     // MARK: - Start Button

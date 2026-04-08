@@ -46,6 +46,8 @@ enum AppConstants {
     static let minRestDuration: Int = 30
     static let maxRestDuration: Int = 180
     static let restDurationStep: Int = 30
+    static let defaultTargetSets: Int = 3
+    static let defaultTargetReps: Int = 15
     static let frameProcessingRate: Int = 10  // fps
     static let coachingContextDays: Int = 7
     static let openAIAPIKey: String = ""  // placeholder — 빌드 시 주입

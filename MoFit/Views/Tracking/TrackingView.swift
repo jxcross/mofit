@@ -4,15 +4,28 @@ import Vision
 struct TrackingView: View {
     @Environment(\.modelContext) private var modelContext
     var restDuration: Int
+    var targetSets: Int
+    var targetRepsPerSet: Int
     var onComplete: (WorkoutSession?) -> Void
 
     @State private var viewModel: TrackingViewModel
     @State private var showEndConfirmation = false
 
-    init(restDuration: Int, onComplete: @escaping (WorkoutSession?) -> Void) {
+    init(
+        restDuration: Int,
+        targetSets: Int = AppConstants.defaultTargetSets,
+        targetRepsPerSet: Int = AppConstants.defaultTargetReps,
+        onComplete: @escaping (WorkoutSession?) -> Void
+    ) {
         self.restDuration = restDuration
+        self.targetSets = targetSets
+        self.targetRepsPerSet = targetRepsPerSet
         self.onComplete = onComplete
-        self._viewModel = State(initialValue: TrackingViewModel(restDuration: restDuration))
+        self._viewModel = State(initialValue: TrackingViewModel(
+            restDuration: restDuration,
+            targetSets: targetSets,
+            targetRepsPerSet: targetRepsPerSet
+        ))
     }
 
     var body: some View {
@@ -49,6 +62,12 @@ struct TrackingView: View {
         .statusBarHidden()
         .onAppear { viewModel.startSession() }
         .onDisappear { viewModel.stopSession() }
+        .onChange(of: viewModel.workoutFinished) { _, finished in
+            if finished {
+                let session = viewModel.endWorkout()
+                onComplete(session)
+            }
+        }
         .confirmationDialog("운동을 종료할까요?", isPresented: $showEndConfirmation, titleVisibility: .visible) {
             Button("종료", role: .destructive) {
                 let session = viewModel.endWorkout()
@@ -148,15 +167,15 @@ struct TrackingView: View {
     private var trackingHUD: some View {
         VStack(spacing: 0) {
             HStack(alignment: .top) {
-                Text("세트 \(viewModel.currentSetNumber)")
+                Text("세트 \(viewModel.currentSetNumber)/\(viewModel.targetSets)")
                     .font(.caption)
                     .foregroundStyle(.white)
 
                 Spacer()
 
                 VStack(spacing: 4) {
-                    Text("\(viewModel.currentSetReps)")
-                        .font(.system(size: 64, weight: .bold))
+                    Text("\(viewModel.currentSetReps)/\(viewModel.targetRepsPerSet)")
+                        .font(.system(size: 54, weight: .bold))
                         .foregroundStyle(AppColors.accent)
 
                     Text(formatTime(viewModel.setTimerSeconds))

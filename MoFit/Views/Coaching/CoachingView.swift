@@ -4,6 +4,9 @@ import SwiftData
 struct CoachingView: View {
     @Environment(\.modelContext) private var modelContext
     @State private var viewModel = CoachingViewModel()
+    @Binding var targetSets: Int
+    @Binding var targetRepsPerSet: Int
+    @State private var showAppliedToast = false
 
     var body: some View {
         ZStack {
@@ -17,6 +20,7 @@ struct CoachingView: View {
                     afterButton
                     maxReachedNotice
                     todayResults
+                    recommendationView
                     errorView
                 }
                 .padding(.horizontal, 20)
@@ -173,6 +177,38 @@ struct CoachingView: View {
         let formatter = DateFormatter()
         formatter.dateFormat = "HH:mm"
         return "\(typeText) (\(formatter.string(from: record.date)))"
+    }
+
+    // MARK: - Recommendation
+
+    @ViewBuilder
+    private var recommendationView: some View {
+        if let rec = viewModel.lastRecommendation {
+            VStack(spacing: 12) {
+                Text("AI 추천: \(rec.sets)세트 \(rec.reps)개")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(AppColors.textPrimary)
+
+                Button {
+                    targetSets = rec.sets
+                    targetRepsPerSet = rec.reps
+                    showAppliedToast = true
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+                        showAppliedToast = false
+                    }
+                } label: {
+                    Text(showAppliedToast ? "적용됨!" : "홈에 적용하기")
+                        .font(.subheadline.weight(.bold))
+                        .foregroundStyle(.black)
+                        .padding(.horizontal, 24)
+                        .padding(.vertical, 10)
+                        .background(AppColors.accent, in: Capsule())
+                }
+            }
+            .padding(16)
+            .frame(maxWidth: .infinity)
+            .background(AppColors.surface, in: RoundedRectangle(cornerRadius: 12))
+        }
     }
 
     // MARK: - Error View
