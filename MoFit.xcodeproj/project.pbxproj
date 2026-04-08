@@ -21,6 +21,9 @@
 		8E865551E0EE1EB7E9610A5A /* SquatCounter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95246D7C090673555F87DAB9 /* SquatCounter.swift */; };
 		95C9DA1F43BCB94981006943 /* OpenAIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C570AAD8A413CDAF29D677B /* OpenAIService.swift */; };
 		A2F93C9BB98DCC47DE71C422 /* ResultSummarySheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8D8F5F0C35043230E9DC665 /* ResultSummarySheet.swift */; };
+		AA28F3FD49F66F310F587814 /* CoachingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF0911AE92F2D6D5748A7276 /* CoachingView.swift */; };
+		ABCBFDB08C65AAE00BEA9D04 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2DED629DDEE0C213D8C680A /* MainTabView.swift */; };
+		AFE723A14F50452AEC680CD5 /* CoachingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24E39059CED5E88FC1C3421B /* CoachingViewModel.swift */; };
 		C1497D5AA12010AF5BEAFF14 /* RecordsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C439C2C1AA40C5EAF6BD4103 /* RecordsViewModel.swift */; };
 		C4A1D060C6C37BBC9B3FF096 /* CoachingRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBFE52DF6DF58EE706590F40 /* CoachingRecord.swift */; };
 		D167378EF47F9FF40120CC2D /* OnboardingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BAAE9228AF101D2FEB53444 /* OnboardingViewModel.swift */; };
@@ -34,6 +37,7 @@
 /* Begin PBXFileReference section */
 		19851B7D9573FB83A7E29807 /* PoseDetectionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PoseDetectionService.swift; sourceTree = "<group>"; };
 		2165C2EF2125F01671A3B672 /* MoFitApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoFitApp.swift; sourceTree = "<group>"; };
+		24E39059CED5E88FC1C3421B /* CoachingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachingViewModel.swift; sourceTree = "<group>"; };
 		2BDB84C9E2C290F58FF5586D /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
 		2D2C552D9DE24481FE19A1A5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		2E1D87CC231D82BAED8FF174 /* ProfileEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileEditView.swift; sourceTree = "<group>"; };
@@ -51,9 +55,11 @@
 		9C570AAD8A413CDAF29D677B /* OpenAIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenAIService.swift; sourceTree = "<group>"; };
 		9E0CC799680CB6E6E2F1C340 /* TrackingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackingView.swift; sourceTree = "<group>"; };
 		B8D8F5F0C35043230E9DC665 /* ResultSummarySheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultSummarySheet.swift; sourceTree = "<group>"; };
+		BF0911AE92F2D6D5748A7276 /* CoachingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachingView.swift; sourceTree = "<group>"; };
 		C439C2C1AA40C5EAF6BD4103 /* RecordsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordsViewModel.swift; sourceTree = "<group>"; };
 		C8307B24683131AD9EDF7A3B /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		D2A5DF8C3EBAC5F8B45245F0 /* UserProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserProfile.swift; sourceTree = "<group>"; };
+		D2DED629DDEE0C213D8C680A /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
 		DBFE52DF6DF58EE706590F40 /* CoachingRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachingRecord.swift; sourceTree = "<group>"; };
 		F80EF26D8F75B7E3A0FA097E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -62,6 +68,8 @@
 		03FB781DD47EA6A4B8EAED64 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				D2DED629DDEE0C213D8C680A /* MainTabView.swift */,
+				55FC4CA7BBB318E6846D651E /* Coaching */,
 				C13ED508C6C575DE3733D212 /* Components */,
 				9D86A3495EFA77A79CD6D3C9 /* Home */,
 				E1594211AE58FF18BC73263B /* Onboarding */,
@@ -97,6 +105,14 @@
 				9E0CC799680CB6E6E2F1C340 /* TrackingView.swift */,
 			);
 			path = Tracking;
+			sourceTree = "<group>";
+		};
+		55FC4CA7BBB318E6846D651E /* Coaching */ = {
+			isa = PBXGroup;
+			children = (
+				BF0911AE92F2D6D5748A7276 /* CoachingView.swift */,
+			);
+			path = Coaching;
 			sourceTree = "<group>";
 		};
 		6E81EA5E45472F864117AC24 /* Records */ = {
@@ -177,6 +193,7 @@
 		CC22959A7F010EEC3D1B5973 /* ViewModels */ = {
 			isa = PBXGroup;
 			children = (
+				24E39059CED5E88FC1C3421B /* CoachingViewModel.swift */,
 				52DEC1A1B7924B0AE29FE360 /* HomeViewModel.swift */,
 				7BAAE9228AF101D2FEB53444 /* OnboardingViewModel.swift */,
 				C439C2C1AA40C5EAF6BD4103 /* RecordsViewModel.swift */,
@@ -279,9 +296,12 @@
 				DB985923B61AA2E528989B1B /* CameraPreview.swift in Sources */,
 				5EB1C46354AAB4BE4981725D /* CameraService.swift in Sources */,
 				C4A1D060C6C37BBC9B3FF096 /* CoachingRecord.swift in Sources */,
+				AA28F3FD49F66F310F587814 /* CoachingView.swift in Sources */,
+				AFE723A14F50452AEC680CD5 /* CoachingViewModel.swift in Sources */,
 				800ED855F2D1596B4D14FA35 /* Constants.swift in Sources */,
 				12F171A4CE0E4660B5D82513 /* HomeView.swift in Sources */,
 				08F0EE40626E4FDEF8B4A873 /* HomeViewModel.swift in Sources */,
+				ABCBFDB08C65AAE00BEA9D04 /* MainTabView.swift in Sources */,
 				0AB3C44EF836C1D3AFA668F2 /* MoFitApp.swift in Sources */,
 				878BC063F43644C9B7A7CB85 /* OnboardingView.swift in Sources */,
 				D167378EF47F9FF40120CC2D /* OnboardingViewModel.swift in Sources */,

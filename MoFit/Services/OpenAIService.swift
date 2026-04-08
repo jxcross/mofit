@@ -1,5 +1,6 @@
 import Foundation
 
+@MainActor
 class OpenAIService {
 
     enum OpenAIError: LocalizedError {

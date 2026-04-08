@@ -2,6 +2,8 @@ import SwiftUI
 import SwiftData
 
 struct HomeView: View {
+    @Binding var startWorkoutTrigger: Bool
+
     @Environment(\.modelContext) private var modelContext
     @Query private var profiles: [UserProfile]
 
@@ -36,6 +38,12 @@ struct HomeView: View {
         }
         .preferredColorScheme(.dark)
         .onAppear { viewModel.loadTodaySessions(context: modelContext) }
+        .onChange(of: startWorkoutTrigger) { _, newValue in
+            if newValue {
+                startWorkoutTrigger = false
+                showTracking = true
+            }
+        }
         .fullScreenCover(isPresented: $showTracking, onDismiss: onTrackingDismissed) {
             TrackingView(restDuration: profile?.restDurationSeconds ?? AppConstants.defaultRestDuration) { session in
                 completedSession = session

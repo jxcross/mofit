@@ -5,7 +5,7 @@ import SwiftData
 struct MoFitApp: App {
     var body: some Scene {
         WindowGroup {
-            RootView()
+            ContentView()
         }
         .modelContainer(for: [
             UserProfile.self,
@@ -15,18 +15,18 @@ struct MoFitApp: App {
     }
 }
 
-struct RootView: View {
-    @Environment(\.modelContext) private var modelContext
+struct ContentView: View {
     @Query private var profiles: [UserProfile]
-    @State private var onboardingComplete = false
+    @State private var onboardingComplete: Bool = false
 
     var body: some View {
-        if profiles.isEmpty && !onboardingComplete {
-            OnboardingView {
-                onboardingComplete = true
+        Group {
+            if profiles.isEmpty && !onboardingComplete {
+                OnboardingView(onComplete: { onboardingComplete = true })
+            } else {
+                MainTabView()
             }
-        } else {
-            HomeView()
         }
+        .preferredColorScheme(.dark)
     }
 }
