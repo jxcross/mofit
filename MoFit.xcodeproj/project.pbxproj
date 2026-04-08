@@ -13,6 +13,8 @@
 		5EB1C46354AAB4BE4981725D /* CameraService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 837DBA7BDDA077F9853BEEF3 /* CameraService.swift */; };
 		6BAF4874A41AF77C466FD9DA /* PoseDetectionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19851B7D9573FB83A7E29807 /* PoseDetectionService.swift */; };
 		800ED855F2D1596B4D14FA35 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BDB84C9E2C290F58FF5586D /* Constants.swift */; };
+		8E865551E0EE1EB7E9610A5A /* SquatCounter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95246D7C090673555F87DAB9 /* SquatCounter.swift */; };
+		95C9DA1F43BCB94981006943 /* OpenAIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C570AAD8A413CDAF29D677B /* OpenAIService.swift */; };
 		C4A1D060C6C37BBC9B3FF096 /* CoachingRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBFE52DF6DF58EE706590F40 /* CoachingRecord.swift */; };
 		DB985923B61AA2E528989B1B /* CameraPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C3593B6A57826BBE3B01590 /* CameraPreview.swift */; };
 		F4EAD80A4D357C876C01AF69 /* WorkoutSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6662861C2909AB0275F8B601 /* WorkoutSession.swift */; };
@@ -26,7 +28,9 @@
 		5C3593B6A57826BBE3B01590 /* CameraPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPreview.swift; sourceTree = "<group>"; };
 		6662861C2909AB0275F8B601 /* WorkoutSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutSession.swift; sourceTree = "<group>"; };
 		837DBA7BDDA077F9853BEEF3 /* CameraService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraService.swift; sourceTree = "<group>"; };
+		95246D7C090673555F87DAB9 /* SquatCounter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SquatCounter.swift; sourceTree = "<group>"; };
 		987718C2684E8253B354ADE0 /* MoFit.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = MoFit.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		9C570AAD8A413CDAF29D677B /* OpenAIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenAIService.swift; sourceTree = "<group>"; };
 		D2A5DF8C3EBAC5F8B45245F0 /* UserProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserProfile.swift; sourceTree = "<group>"; };
 		DBFE52DF6DF58EE706590F40 /* CoachingRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachingRecord.swift; sourceTree = "<group>"; };
 		F80EF26D8F75B7E3A0FA097E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -79,7 +83,9 @@
 			isa = PBXGroup;
 			children = (
 				837DBA7BDDA077F9853BEEF3 /* CameraService.swift */,
+				9C570AAD8A413CDAF29D677B /* OpenAIService.swift */,
 				19851B7D9573FB83A7E29807 /* PoseDetectionService.swift */,
+				95246D7C090673555F87DAB9 /* SquatCounter.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -194,7 +200,9 @@
 				C4A1D060C6C37BBC9B3FF096 /* CoachingRecord.swift in Sources */,
 				800ED855F2D1596B4D14FA35 /* Constants.swift in Sources */,
 				0AB3C44EF836C1D3AFA668F2 /* MoFitApp.swift in Sources */,
+				95C9DA1F43BCB94981006943 /* OpenAIService.swift in Sources */,
 				6BAF4874A41AF77C466FD9DA /* PoseDetectionService.swift in Sources */,
+				8E865551E0EE1EB7E9610A5A /* SquatCounter.swift in Sources */,
 				55748063A80D1D2143EA1CB7 /* UserProfile.swift in Sources */,
 				F4EAD80A4D357C876C01AF69 /* WorkoutSession.swift in Sources */,
 			);
