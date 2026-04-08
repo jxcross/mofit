@@ -1,0 +1,7 @@
+{
+  "phase": 2,
+  "name": "pose-detection",
+  "exitCode": 0,
+  "stdout": "{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"duration_ms\":84576,\"duration_api_ms\":78830,\"num_turns\":15,\"result\":\"Phase 2 완료. 구현 요약:\\n\\n- **`PoseDetectionService.swift`** — Vision 프레임워크 기반 포즈/손 감지 서비스\\n  - `detectPose`: 19개 관절 추출, confidence 필터링, 전면 카메라 미러링 좌표 변환\\n  - `detectHand`: 5개 손가락 TIP-DIP-PIP 각도 기반 손바닥 판정 (thumb은 MP-IP-TIP)\\n  - `detectBoth`: 포즈+손 동시 감지 (단일 VNImageRequestHandler로 효율적 처리)\\n  - Vision 요청은 백그라운드 큐, UI 업데이트는 MainActor\",\"stop_reason\":\"end_turn\",\"session_id\":\"82df7f8d-4c0b-4c20-8df6-eb831d4945f2\",\"total_cost_usd\":0.40136525,\"usage\":{\"input_tokens\":11,\"cache_creation_input_tokens\":23147,\"cache_read_input_tokens\":284183,\"output_tokens\":4582,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":23147,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"\",\"iterations\":[],\"speed\":\"standard\"},\"modelUsage\":{\"claude-opus-4-6[1m]\":{\"inputTokens\":11,\"outputTokens\":4582,\"cacheReadInputTokens\":284183,\"cacheCreationInputTokens\":23147,\"webSearchRequests\":0,\"costUSD\":0.40136525,\"contextWindow\":1000000,\"maxOutputTokens\":64000}},\"permission_denials\":[],\"fast_mode_state\":\"off\",\"uuid\":\"3bfaeb16-1d49-4441-8cbd-af6717f37b7e\"}\n",
+  "stderr": ""
+}
