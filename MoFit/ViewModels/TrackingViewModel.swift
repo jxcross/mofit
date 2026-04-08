@@ -114,16 +114,25 @@ class TrackingViewModel {
         }
     }
 
+    /// 손바닥이 의도적으로 들어올려졌는지 확인.
+    /// wristY는 Vision 정규화 좌표(0=하단, 1=상단). 0.45 이상이면 가슴 높이 이상으로 판단.
+    private var isPalmRaised: Bool {
+        guard let hand = poseService.detectedHand,
+              hand.isOpenPalm,
+              hand.wristY >= 0.45 else { return false }
+        return true
+    }
+
     private func processDetectionResults() {
         switch state {
         case .waiting:
-            if poseService.detectedHand?.isOpenPalm == true {
+            if isPalmRaised {
                 palmDetectedTime = Date()
                 state = .palmDetected
             }
 
         case .palmDetected:
-            if poseService.detectedHand?.isOpenPalm == true {
+            if isPalmRaised {
                 if let palmTime = palmDetectedTime,
                    Date().timeIntervalSince(palmTime) >= AppConstants.palmHoldDuration {
                     startCountdown()
@@ -161,7 +170,7 @@ class TrackingViewModel {
             }
 
         case .resting:
-            if poseService.detectedHand?.isOpenPalm == true {
+            if isPalmRaised {
                 if palmDetectedTime == nil {
                     palmDetectedTime = Date()
                 } else if let palmTime = palmDetectedTime,
@@ -181,7 +190,7 @@ class TrackingViewModel {
     }
 
     private func checkPalmForSetComplete() {
-        if poseService.detectedHand?.isOpenPalm == true {
+        if isPalmRaised {
             if palmDetectedTime == nil {
                 palmDetectedTime = Date()
             } else if let palmTime = palmDetectedTime,

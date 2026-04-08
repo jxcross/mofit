@@ -10,6 +10,7 @@ struct DetectedBody {
 struct DetectedHand {
     var isOpenPalm: Bool
     var confidence: Float
+    var wristY: CGFloat  // 0 = bottom, 1 = top (normalized Vision coords)
 }
 
 @Observable
@@ -54,7 +55,8 @@ class PoseDetectionService {
             }
 
             let isOpen = Self.isOpenPalm(observation: observation)
-            let hand = DetectedHand(isOpenPalm: isOpen, confidence: observation.confidence)
+            let wristY = (try? observation.recognizedPoint(.wrist))?.location.y ?? 0
+            let hand = DetectedHand(isOpenPalm: isOpen, confidence: observation.confidence, wristY: wristY)
             DispatchQueue.main.async { self?.detectedHand = hand }
         }
     }
@@ -75,7 +77,8 @@ class PoseDetectionService {
 
             let hand: DetectedHand? = {
                 guard let observation = handRequest.results?.first else { return nil }
-                return DetectedHand(isOpenPalm: Self.isOpenPalm(observation: observation), confidence: observation.confidence)
+                let wristY = (try? observation.recognizedPoint(.wrist))?.location.y ?? 0
+                return DetectedHand(isOpenPalm: Self.isOpenPalm(observation: observation), confidence: observation.confidence, wristY: wristY)
             }()
 
             DispatchQueue.main.async {
